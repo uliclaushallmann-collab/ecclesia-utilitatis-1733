@@ -8,10 +8,10 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Historische Google Fonts -->
+  <!-- Klassische Serifenschriften -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
@@ -52,7 +52,7 @@
           },
           fontFamily: {
             display: ['Cinzel', 'Georgia', 'serif'],
-            serif: ['"EB Garamond"', 'Georgia', 'serif'],
+            serif: ['"Crimson Pro"', 'Georgia', 'serif'],
           },
           boxShadow: {
             book: '0 24px 60px rgba(0,0,0,0.65), inset 0 0 80px rgba(139, 98, 52, 0.16)',
@@ -65,9 +65,8 @@
   </script>
 
   <style>
-    /* Dezente Pergament- und Ledertexturen ohne externe Bilder */
     body {
-      font-family: 'EB Garamond', Georgia, serif;
+      font-family: 'Crimson Pro', Georgia, serif;
       background-color: #160f0b;
       background-image:
         radial-gradient(ellipse at top, rgba(90, 61, 43, 0.35) 0%, rgba(22, 15, 11, 0.95) 70%),
@@ -113,7 +112,6 @@
       box-shadow: inset 0 0 0 3px rgba(246, 238, 220, 0.8), inset 0 0 0 4px rgba(140, 107, 50, 0.25);
     }
 
-    /* Custom Scrollbar im Buch-Stil */
     ::-webkit-scrollbar {
       width: 9px;
       height: 9px;
@@ -151,9 +149,9 @@
     <header class="bg-leather-900 border border-brass-600/50 rounded-2xl shadow-book p-4 sm:p-6 mb-5 relative overflow-hidden">
       <div class="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(circle_at_top_right,#d4b475,transparent_45%)]"></div>
       <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Titel & Siegel -->
+        <!-- Titel & Wachssiegel -->
         <div class="flex items-center gap-4">
-          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-wax-600 border-2 border-wax-500/80 shadow-wax flex items-center justify-center text-parchment-100" title="Siegel der Kirche der Zweckmäßigkeit">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-wax-600 border-2 border-wax-500/80 shadow-wax flex items-center justify-center text-parchment-100" title="Siegel der Ecclesia Utilitatis">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
               <circle cx="12" cy="12" r="2.2" />
@@ -169,9 +167,9 @@
             <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5 text-sm text-parchment-300/90 italic">
               <span>Anno Domini 1733 · Alpen &amp; Paris</span>
               <span class="hidden sm:inline">•</span>
-              <span id="storage-status" class="inline-flex items-center gap-1.5 not-italic text-xs font-sans text-brass-400">
-                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                Archiv wird verbunden…
+              <span id="storage-status" class="inline-flex items-center gap-1.5 not-italic text-xs font-sans text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Lokal im Browser gespeichert
               </span>
             </div>
           </div>
@@ -193,7 +191,7 @@
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
             </svg>
-            Export
+            JSON Export
           </button>
 
           <label for="import-file-input" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-leather-800 hover:bg-leather-700 border border-brass-600/40 text-parchment-100 text-sm transition cursor-pointer" title="JSON-Backup importieren">
@@ -202,7 +200,7 @@
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
-            Import
+            JSON Import
             <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
           </label>
         </div>
@@ -291,12 +289,12 @@
 
     <!-- Dezenter Footer -->
     <footer class="mt-4 text-center text-xs text-parchment-300/70 italic">
-      Ecclesia Utilitatis · Archiv 1733 – HeXXen-Kompendium · Alle Einträge sind bearbeitbar &amp; als JSON sicherbar.
+      Ecclesia Utilitatis · Archiv 1733 – HeXXen-Kompendium · Alle Einträge sind lokal speicherbar &amp; per JSON sicherbar.
     </footer>
   </div>
 
   <!-- Modal: Eintrag anlegen / bearbeiten -->
-  <div id="entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-xs">
+  <div id="entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm">
     <div class="parchment-surface ornate-border rounded-2xl shadow-book w-full max-w-2xl max-h-[92vh] overflow-y-auto fade-in">
       <div class="flex items-center justify-between p-4 sm:p-5 border-b border-brass-600/30 bg-parchment-200/50 sticky top-0 z-10">
         <h3 id="modal-title" class="font-display text-lg sm:text-xl font-bold text-ink-900 tracking-wide">
@@ -340,7 +338,7 @@
             <label for="field-subtitle" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
               Untertitel / Rolle / Region
             </label>
-            <input id="field-subtitle" type="text" placeholder="z. B. Jäger · Französische Alpen" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
+            <input id="field-subtitle" type="text" placeholder="z. B. Mitglied der Gruppe · Französische Alpen" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
           </div>
 
           <div>
@@ -355,21 +353,14 @@
           <label for="field-tags" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
             Tags (kommasepariert)
           </label>
-          <input id="field-tags" type="text" placeholder="z. B. Alpen, Kirche der Zweckmäßigkeit, Gruppe" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
+          <input id="field-tags" type="text" placeholder="z. B. Alpen, Ecclesia Utilitatis, Gruppe" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
         </div>
 
         <div>
           <label for="field-content" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
             Inhalt / Beschreibung *
           </label>
-          <textarea id="field-content" rows="7" required placeholder="Notizen, Hintergrundgeschichte, Beschreibung… Leerzeilen erzeugen neue Absätze." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40 leading-relaxed"></textarea>
-        </div>
-
-        <div>
-          <label for="field-gm-notes" class="block font-display text-xs tracking-wider uppercase text-wax-700 mb-1">
-            Geheim- / Spielleiter-Notizen (optional, einklappbar)
-          </label>
-          <textarea id="field-gm-notes" rows="3" placeholder="Nur für die Spielleitung sichtbare Hinweise, Geheimnisse, Plottwists…" class="w-full px-3.5 py-2.5 rounded-xl bg-wax-700/5 border border-wax-600/35 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40 leading-relaxed"></textarea>
+          <textarea id="field-content" rows="8" required placeholder="Notizen, Hintergrundgeschichte, Beschreibung… Leerzeilen erzeugen neue Absätze." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40 leading-relaxed"></textarea>
         </div>
 
         <div class="flex items-center justify-end gap-3 pt-3 border-t border-brass-600/25">
@@ -384,8 +375,8 @@
     </div>
   </div>
 
-  <!-- Bestätigungs-Modal zum Löschen (kein confirm()) -->
-  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+  <!-- Bestätigungs-Modal zum Löschen -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
     <div class="parchment-surface ornate-border rounded-2xl shadow-book w-full max-w-md p-6 fade-in">
       <div class="flex items-center gap-3 mb-3">
         <div class="w-10 h-10 rounded-full bg-wax-600/15 text-wax-700 flex items-center justify-center shrink-0">
@@ -419,31 +410,25 @@
     <span id="toast-message">Gespeichert.</span>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      setDoc,
-      deleteDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    // =========================================================================
+    // Konfiguration & Speicher-Schlüssel
+    // =========================================================================
+    const STORAGE_KEY = 'ecclesia-utilitatis-archiv-1733-v1';
+    const CATEGORIES = ['Alle', 'Charaktere', 'Orte', 'NPCs', 'Tagebücher', 'Geschichte'];
 
     // =========================================================================
-    // Starter-Inhalte für die Kampagne
+    // Starter-Einträge (komplett spoilerfrei)
     // =========================================================================
     const STARTER_ENTRIES = [
       {
         id: 'char-hensslin',
         title: 'Henßlin',
         category: 'Charaktere',
-        subtitle: 'Mitglied der Gruppe · Auftrag im Dienst der Kirche',
+        subtitle: 'Mitglied der Gruppe · Auftrag im Dienst der Ecclesia Utilitatis',
         date: '1733',
-        tags: ['Gruppe', 'Alpen', 'Kirche der Zweckmäßigkeit'],
-        content: 'Henßlin gehört zur fünfköpfigen Gruppe, die im Auftrag der Kirche der Zweckmäßigkeit in die französischen Alpen zieht.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Henßlin eingetragen werden.)\n\n**Werte & Fähigkeiten:**\n(Platzhalter für Attribute, Fertigkeiten und besondere Jägerkräfte.)\n\n**Ausrüstung:**\n(Waffen, Schutz, Werkzeug und persönliche Gegenstände.)',
-        gmNotes: 'Hier kannst du geheime Verstrickungen, persönliche Quest-Haken oder offene Fragen zu Henßlin notieren.',
+        tags: ['Gruppe', 'Alpen', 'Ecclesia Utilitatis'],
+        content: 'Henßlin gehört zur fünfköpfigen Gruppe, die im Auftrag der Ecclesia Utilitatis in die französischen Alpen zieht.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Henßlin eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
         updatedAt: '2026-12-18T10:00:00.000Z'
       },
       {
@@ -453,8 +438,7 @@
         subtitle: 'Mitglied der Gruppe',
         date: '1733',
         tags: ['Gruppe', 'Alpen'],
-        content: 'Joseph ist Teil der Gruppe um Henßlin, Ernst-Otto, Schwester Maria und Goran.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Joseph eingetragen werden.)\n\n**Werte & Fähigkeiten:**\n(Platzhalter für Attribute, Fertigkeiten und besondere Kräfte.)\n\n**Ausrüstung:**\n(Waffen, Reiseausrüstung und besondere Habseligkeiten.)',
-        gmNotes: '',
+        content: 'Joseph ist Teil der Gruppe um Henßlin, Ernst-Otto, Schwester Maria und Goran.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Joseph eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
         updatedAt: '2026-12-18T09:55:00.000Z'
       },
       {
@@ -464,8 +448,7 @@
         subtitle: 'Mitglied der Gruppe',
         date: '1733',
         tags: ['Gruppe', 'Alpen'],
-        content: 'Ernst-Otto zieht gemeinsam mit den übrigen Gefährten hinauf in die rauen Täler der französischen Alpen.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Ernst-Otto eingetragen werden.)\n\n**Werte & Fähigkeiten:**\n(Platzhalter für Attribute, Fertigkeiten und besondere Kräfte.)\n\n**Ausrüstung:**\n(Waffen, Ausrüstung und Notizen.)',
-        gmNotes: '',
+        content: 'Ernst-Otto zieht gemeinsam mit den übrigen Gefährten hinauf in die rauen Täler der französischen Alpen.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Ernst-Otto eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
         updatedAt: '2026-12-18T09:50:00.000Z'
       },
       {
@@ -474,9 +457,8 @@
         category: 'Charaktere',
         subtitle: 'Mitglied der Gruppe',
         date: '1733',
-        tags: ['Gruppe', 'Alpen', 'Kirche der Zweckmäßigkeit'],
-        content: 'Schwester Maria begleitet die Gruppe auf ihrer Reise über den kalten Gebirgspass.\n\n**Beweggründe & Hintergrund:**\n(Hier können Glaube, Ordenszugehörigkeit, Beweggründe und Ziele von Schwester Maria eingetragen werden.)\n\n**Werte & Fähigkeiten:**\n(Platzhalter für Attribute, Fertigkeiten und Segnungen/Kräfte.)\n\n**Ausrüstung:**\n(Reliquien, Heilkunde, Reisegepäck.)',
-        gmNotes: '',
+        tags: ['Gruppe', 'Alpen', 'Ecclesia Utilitatis'],
+        content: 'Schwester Maria begleitet die Gruppe auf ihrer Reise über den kalten Gebirgspass.\n\n**Beweggründe & Hintergrund:**\n(Hier können Glaube, Ordenszugehörigkeit, Beweggründe und Ziele von Schwester Maria eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Reliquien, Heilkunde, Reisegepäck und Notizen.)',
         updatedAt: '2026-12-18T09:45:00.000Z'
       },
       {
@@ -486,30 +468,27 @@
         subtitle: 'Mitglied der Gruppe',
         date: '1733',
         tags: ['Gruppe', 'Alpen'],
-        content: 'Goran vervollständigt die Gruppe auf dem Weg in das abweisende Grenzland.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Goran eingetragen werden.)\n\n**Werte & Fähigkeiten:**\n(Platzhalter für Attribute, Fertigkeiten und besondere Kräfte.)\n\n**Ausrüstung:**\n(Waffen, Ausrüstung und persönliche Gegenstände.)',
-        gmNotes: '',
+        content: 'Goran vervollständigt die Gruppe auf dem Weg in das abweisende Grenzland.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Goran eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
         updatedAt: '2026-12-18T09:40:00.000Z'
       },
       {
         id: 'loc-saint-veran',
-        title: 'Eisschacht von Saint-Véran (Französische Alpen)',
+        title: 'Eisschacht von Saint-Véran',
         category: 'Orte',
-        subtitle: 'Altes Bergwerk über der Baumgrenze · Grenzland',
+        subtitle: 'Französische Alpen · Altes Bergwerk über der Baumgrenze',
         date: '1733',
-        tags: ['Alpen', 'Dungeon', 'Schmuggler', 'Bergwerk'],
-        content: 'Hoch über den Baumgrenzen, nahe der savoyisch-piemontesischen Grenze, liegt ein halb verfallenes Bergwerk, das einst nach Silber und Kupfer schürfte.\n\n**Obere Ebene:** Enge Förderstollen, alte Erzrutschen, Zugluft und verborgene Schmuggelpfade mit behelfsmäßigen Lagern und Warnsignalen.\n\n**Untere Ebenen:** Hinter den genutzten Schächten führen vereiste Spalten, Seilwinden und rutschige Hänge tief hinab in eisige Kavernen, in denen sich Kälte, Dunkelheit und unheimliche Stille halten.',
-        gmNotes: 'Obere Ebene: Schmuggler mit Fallen und Wachposten. Weiter unten: ein abgeschotteter Hexenzirkel in den eisigen Tiefen, bei dem sich Hinweise auf Paris finden lassen.',
+        tags: ['Alpen', 'Bergwerk', 'Grenzland'],
+        content: 'Hoch über den Baumgrenzen der französischen Alpen, im abweisenden Grenzland, liegt ein altes, halb verfallenes Bergwerk.\n\nKalter Nebel, nasser Schiefer und schneidender Wind prägen die Umgebung. Was sich tief im Inneren der Schächte verbirgt, ist noch weitgehend unbekannt.',
         updatedAt: '2026-12-18T09:35:00.000Z'
       },
       {
         id: 'loc-paris-1733',
-        title: 'Paris (1733)',
+        title: 'Paris 1733',
         category: 'Orte',
-        subtitle: 'Hauptstadt Frankreichs · Zentrum der Schatten',
+        subtitle: 'Hauptstadt Frankreichs',
         date: '1733',
-        tags: ['Paris', 'Hauptstadt', 'Folgeabenteuer'],
-        content: 'Paris im Jahr 1733 ist eine Stadt voller Kontraste: prunkvolle Paläste, verrauchte Salons, flackernde Seelenlichtlaternen – und unter dem Kalksteinpflaster ein weitläufiges Netz aus Kellern, Katakomben und alten Steinbrüchen.\n\nHierher könnte die nächste Spur aus den Alpen führen, sobald das Geheimnis am Pass gelüftet ist.',
-        gmNotes: 'Mögliche spätere Schauplätze: die Schleierhöhlen unter dem Louvre, die Lutetiakalk-Stollen im Süden oder die geheimen Keller von Versailles.',
+        tags: ['Paris', 'Hauptstadt'],
+        content: 'Paris im Jahr 1733 ist eine Stadt voller Kontraste: prunkvolle Paläste, verrauchte Salons, flackernde Laternen und enge Gassen voller Gerüchte, Intrigen und verborgener Wege.\n\nWeitere Beobachtungen, Kontakte und Schauplätze in der Hauptstadt können hier im Verlauf der Kampagne ergänzt werden.',
         updatedAt: '2026-12-18T09:30:00.000Z'
       },
       {
@@ -518,47 +497,31 @@
         category: 'NPCs',
         subtitle: 'Auftraggeber · Lokaler Amtsträger',
         date: 'Herbst 1733',
-        tags: ['Auftraggeber', 'Alpen', 'Kirche der Zweckmäßigkeit'],
-        content: 'Ein besorgter, verschlossener Verwalter aus der Grenzregion, der ein leises, drängendes Gesuch an die Kirche der Zweckmäßigkeit geschickt hat.\n\nEr möchte Unruhe, Gerede und einen größeren Skandal im Tal vermeiden. Nach eigener Aussage geschehen im alten Bergwerk oberhalb des Passes Dinge, die sich weder mit Wetter noch mit gewöhnlichem Pech erklären lassen.',
-        gmNotes: 'Profitiert heimlich oder indirekt von den stabilen Handels- und Schmuggelrouten über den Pass und will den Herd diskret bereinigt sehen, bevor die Inquisition oder eine höhere Behörde aufmerksam wird.',
+        tags: ['Auftraggeber', 'Alpen', 'Ecclesia Utilitatis'],
+        content: 'Ein besorgter Verwalter aus der Grenzregion, der ein leises, unruhiges Gesuch an die Ecclesia Utilitatis geschickt hat.\n\nNach seinem Schreiben geschehen dort oben Dinge, die sich weder durch bloßes Wetter noch durch gewöhnlichen Verstand erklären lassen – und die besser im Verborgenen geklärt werden, bevor Gerüchte und Unheil weiter um sich greifen.',
         updatedAt: '2026-12-18T09:25:00.000Z'
       },
       {
-        id: 'npc-kirche',
-        title: 'Kirche der Zweckmäßigkeit (Ecclesia Utilitatis)',
-        category: 'NPCs',
+        id: 'hist-ecclesia',
+        title: 'Kirche der Zweckmäßigkeit / Ecclesia Utilitatis',
+        category: 'Geschichte',
         subtitle: 'Fraktion & Auftraggeberin',
         date: '1733',
-        tags: ['Fraktion', 'Auftraggeber', 'Kirche der Zweckmäßigkeit', 'Ecclesia Utilitatis'],
-        content: 'Die Ecclesia Utilitatis – die Kirche der Zweckmäßigkeit – ist eine pragmatisch ausgerichtete kirchliche Instanz, die Probleme dort anpackt, wo übernatürliche Störungen, Gerüchte oder dunkle Umtriebe teuer und gefährlich zu werden drohen.\n\nSie bevorzugt saubere, diskrete Lösungen durch fähige Gruppen – und schickt die Gefährten in die französischen Alpen, um dem Ruf des Verwalters nachzugehen.',
-        gmNotes: '',
+        tags: ['Fraktion', 'Auftraggeber', 'Ecclesia Utilitatis'],
+        content: 'Die **Ecclesia Utilitatis** – die Kirche der Zweckmäßigkeit – ist eine pragmatisch ausgerichtete kirchliche Instanz, die sich dort einschaltet, wo seltsame Vorfälle, Gerüchte oder dunkle Umtriebe im Verborgenen bereinigt werden sollen.\n\nSie entsendet die Gruppe aus Henßlin, Joseph, Ernst-Otto, Schwester Maria und Goran in die französischen Alpen, um dem Gesuch des Verwalters nachzugehen.',
         updatedAt: '2026-12-18T09:20:00.000Z'
       },
       {
         id: 'diary-intro',
         title: 'Der Schatten über dem Pass',
         category: 'Tagebücher',
-        subtitle: 'Intro der Kampagne',
+        subtitle: 'Auftakt der Kampagne',
         date: 'Oktober 1733',
         tags: ['Intro', 'Alpen', 'Gruppe'],
-        content: 'Wo die französischen Alpen in schroffe, zerrissene Grate brechen, liegt die Welt unter einer Decke aus kaltem Nebel, nassem Schiefer und schneidendem Wind. Graue Wolken hängen tief über engen Schluchten, der Frost frisst sich in den Fels, und selbst in den Tälern wirkt das Licht blass und müde, als würde die Höhe jede Wärme verschlucken.\n\nAus diesem abweisenden Grenzland hat ein besorgter Verwalter ein leises, unruhiges Gesuch an die Kirche der Zweckmäßigkeit geschickt. Etwas stimmt nicht dort oben – etwas, das sich weder durch bloßes Wetter noch durch gewöhnlichen Verstand erklären lässt, und das besser im Verborgenen geklärt wird, bevor Gerüchte und Unheil weiter kriechen.\n\nIm Auftrag der Kirche ziehen Henßlin, Joseph, Ernst-Otto, Schwester Maria und Goran hinauf in diese raue Einöde – jeder mit eigenen Narben, Pflichten und verborgenen Antrieben im Gepäck. Was genau im kalten Fels und unter dem bleiernen Himmel auf sie wartet, liegt noch im Dunkeln – doch der Berg behält selten etwas für sich, das einmal geweckt wurde.',
-        gmNotes: 'Dieses Intro ist bewusst vage gehalten und kann direkt als Vorlesetext für die Gruppe genutzt werden.',
+        content: 'Wo die französischen Alpen in schroffe, zerrissene Grate brechen, liegt die Welt unter einer Decke aus kaltem Nebel, nassem Schiefer und schneidendem Wind. Graue Wolken hängen tief über engen Schluchten, der Frost frisst sich in den Fels, und selbst in den Tälern wirkt das Licht blass und müde, als würde die Höhe jede Wärme verschlucken.\n\nAus diesem abweisenden Grenzland hat ein besorgter Verwalter ein leises, unruhiges Gesuch an die Ecclesia Utilitatis – die Kirche der Zweckmäßigkeit – geschickt. Etwas stimmt nicht dort oben – etwas, das sich weder durch bloßes Wetter noch durch gewöhnlichen Verstand erklären lässt, und das besser im Verborgenen geklärt wird, bevor Gerüchte und Unheil weiter kriechen.\n\nIm Auftrag der Kirche ziehen Henßlin, Joseph, Ernst-Otto, Schwester Maria und Goran hinauf in diese raue Einöde – jeder mit eigenen Narben, Pflichten und verborgenen Antrieben im Gepäck. Was genau im kalten Fels und unter dem bleiernen Himmel auf sie wartet, liegt noch im Dunkeln – doch der Berg behält selten etwas für sich, das einmal geweckt wurde.',
         updatedAt: '2026-12-18T09:15:00.000Z'
-      },
-      {
-        id: 'hist-overview',
-        title: 'Kampagnenübersicht: Vom Alpenpass nach Paris',
-        category: 'Geschichte',
-        subtitle: 'Rahmenhandlung · Anno 1733',
-        date: '1733',
-        tags: ['Übersicht', 'Alpen', 'Paris'],
-        content: 'Die Kampagne beginnt im Herbst 1733 in den abgeschiedenen französischen Alpen. Auf Bitten eines lokalen Verwalters entsendet die Kirche der Zweckmäßigkeit eine Gruppe aus Henßlin, Joseph, Ernst-Otto, Schwester Maria und Goran, um merkwürdige Vorfälle in einem alten Bergwerk oberhalb des Passes aufzuklären.\n\nWas als diskreter Auftrag in eisiger Höhe beginnt, führt die Gefährten immer tiefer in das Dunkel des Berges – und legt schließlich eine Spur frei, die weit aus dem Grenzland hinaus direkt in die Schatten von Paris führt.',
-        gmNotes: 'Akt 1: Schmugglerstollen im Eisschacht von Saint-Véran.\nAkt 2: Vereiste Übergangszone & Heiligtum des Hexenzirkels.\nAkt 3: Gefundene Briefe/Frachtlisten weisen den Weg zu Hintermännern in Paris.',
-        updatedAt: '2026-12-18T09:10:00.000Z'
       }
     ];
-
-    const CATEGORIES = ['Alle', 'Charaktere', 'Orte', 'NPCs', 'Tagebücher', 'Geschichte'];
 
     // =========================================================================
     // Anwendungszustand
@@ -567,20 +530,10 @@
     let activeCategory = 'Alle';
     let searchQuery = '';
     let activeTag = '';
-    let selectedEntryId = null;
-    let showGmNotes = false;
+    let selectedEntryId = 'diary-intro';
     let pendingDeleteId = null;
 
-    // Firebase Referenzen
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let useCloudStorage = false;
-    let unsubscribeSnapshot = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hexxen-archiv-1733';
-
     // DOM Elemente
-    const elStorageStatus = document.getElementById('storage-status');
     const elNavTabs = document.querySelectorAll('.nav-tab');
     const elSearchInput = document.getElementById('search-input');
     const elTagFilter = document.getElementById('tag-filter');
@@ -605,7 +558,6 @@
     const fDate = document.getElementById('field-date');
     const fTags = document.getElementById('field-tags');
     const fContent = document.getElementById('field-content');
-    const fGmNotes = document.getElementById('field-gm-notes');
 
     // =========================================================================
     // Hilfsfunktionen
@@ -625,11 +577,10 @@
       return safe
         .split(/\n{2,}/)
         .map(block => {
-          // Einfaches **fett** Rendering + Zeilenumbrüche
           const formatted = block
             .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink-900">$1</strong>')
             .replace(/\n/g, '<br />');
-          return `<p class="mb-4 last:mb-0 leading-relaxed text-[17px] text-ink-800">${formatted}</p>`;
+          return `<p class="mb-4 last:mb-0 leading-relaxed text-[18px] text-ink-800">${formatted}</p>`;
         })
         .join('');
     }
@@ -660,10 +611,6 @@
       toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
     }
 
-    function setStorageStatus(label, colorClass) {
-      elStorageStatus.innerHTML = `<span class="w-2 h-2 rounded-full ${colorClass}"></span>${escapeHtml(label)}`;
-    }
-
     function getCategoryIcon(category) {
       switch (category) {
         case 'Charaktere':
@@ -678,6 +625,42 @@
           return `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
         default:
           return '';
+      }
+    }
+
+    // =========================================================================
+    // Lokale Speicherung (localStorage)
+    // =========================================================================
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return STARTER_ENTRIES.map(e => ({ ...e }));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          return STARTER_ENTRIES.map(e => ({ ...e }));
+        }
+        return parsed.map(item => ({
+          id: item.id || generateId(),
+          title: String(item.title || '').trim(),
+          category: CATEGORIES.includes(item.category) && item.category !== 'Alle' ? item.category : 'Geschichte',
+          subtitle: String(item.subtitle || '').trim(),
+          date: String(item.date || '').trim(),
+          tags: normalizeTags(item.tags),
+          content: String(item.content || '').trim(),
+          updatedAt: item.updatedAt || new Date().toISOString()
+        }));
+      } catch (err) {
+        console.warn('Konnte localStorage nicht lesen:', err);
+        return STARTER_ENTRIES.map(e => ({ ...e }));
+      }
+    }
+
+    function persistEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (err) {
+        console.error('Speichern fehlgeschlagen:', err);
+        showToast('Speichern im Browser fehlgeschlagen.', true);
       }
     }
 
@@ -697,7 +680,6 @@
               entry.category,
               entry.date,
               entry.content,
-              entry.gmNotes,
               ...(entry.tags || [])
             ].join(' ').toLowerCase();
             if (!haystack.includes(q)) return false;
@@ -705,7 +687,6 @@
           return true;
         })
         .sort((a, b) => {
-          // Zuerst nach Kategorie, dann alphabetisch nach Titel
           if (activeCategory === 'Alle' && a.category !== b.category) {
             return CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category);
           }
@@ -792,7 +773,6 @@
       elEntriesList.querySelectorAll('.entry-item').forEach(btn => {
         btn.addEventListener('click', () => {
           selectedEntryId = btn.dataset.entryId;
-          showGmNotes = false;
           render();
         });
       });
@@ -867,27 +847,6 @@
             ${formatParagraphs(entry.content)}
           </div>
 
-          <!-- Spielleiter-Notizen (einklappbar) -->
-          ${entry.gmNotes ? `
-            <div class="mt-2 mb-5 rounded-xl border border-wax-600/35 bg-wax-700/5 overflow-hidden">
-              <button id="btn-toggle-gm" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-wax-700/10 transition cursor-pointer">
-                <span class="inline-flex items-center gap-2 font-display text-xs tracking-wider uppercase text-wax-700 font-semibold">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                  </svg>
-                  Geheim- / Spielleiter-Notizen
-                </span>
-                <span class="text-xs text-wax-700 italic">${showGmNotes ? 'Verbergen' : 'Aufdecken'}</span>
-              </button>
-              ${showGmNotes ? `
-                <div class="px-4 pb-4 pt-1 border-t border-wax-600/20 text-[16px] text-ink-800">
-                  ${formatParagraphs(entry.gmNotes)}
-                </div>
-              ` : ''}
-            </div>
-          ` : ''}
-
           <!-- Tags & Fußzeile der Seite -->
           <div class="pt-4 border-t border-brass-600/25 flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
@@ -900,13 +859,8 @@
         </article>
       `;
 
-      // Events im Detail-Panel
       document.getElementById('btn-edit-current')?.addEventListener('click', () => openModal(entry));
       document.getElementById('btn-delete-current')?.addEventListener('click', () => openDeleteModal(entry));
-      document.getElementById('btn-toggle-gm')?.addEventListener('click', () => {
-        showGmNotes = !showGmNotes;
-        renderDetail(filtered);
-      });
       elDetailPanel.querySelectorAll('.tag-pill').forEach(btn => {
         btn.addEventListener('click', () => {
           activeTag = btn.dataset.tagClick;
@@ -924,37 +878,7 @@
     }
 
     // =========================================================================
-    // CRUD-Operationen (Cloud Firestore mit sicherem Fallback auf In-Memory)
-    // =========================================================================
-    function getCollectionRef() {
-      return collection(db, 'artifacts', appId, 'users', currentUser.uid, 'entries');
-    }
-
-    async function saveEntryData(entryData) {
-      if (useCloudStorage && currentUser) {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'entries', entryData.id);
-        await setDoc(ref, entryData);
-      } else {
-        const idx = entries.findIndex(e => e.id === entryData.id);
-        if (idx >= 0) entries[idx] = entryData;
-        else entries.push(entryData);
-        render();
-      }
-    }
-
-    async function deleteEntryData(id) {
-      if (useCloudStorage && currentUser) {
-        const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'entries', id);
-        await deleteDoc(ref);
-      } else {
-        entries = entries.filter(e => e.id !== id);
-        if (selectedEntryId === id) selectedEntryId = null;
-        render();
-      }
-    }
-
-    // =========================================================================
-    // Modals öffnen/schließen
+    // Modals öffnen / schließen
     // =========================================================================
     function openModal(entry = null) {
       elEntryForm.reset();
@@ -967,7 +891,6 @@
         fDate.value = entry.date || '';
         fTags.value = (entry.tags || []).join(', ');
         fContent.value = entry.content || '';
-        fGmNotes.value = entry.gmNotes || '';
       } else {
         elModalTitle.textContent = 'Neuer Archiv-Eintrag';
         fId.value = '';
@@ -1002,7 +925,7 @@
     // =========================================================================
     function handleExport() {
       const payload = {
-        app: 'HeXXen-Archiv-1733',
+        app: 'Ecclesia-Utilitatis-Archiv-1733',
         exportedAt: new Date().toISOString(),
         entries
       };
@@ -1010,7 +933,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `hexxen-archiv-1733-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `ecclesia-utilitatis-1733-${new Date().toISOString().slice(0, 10)}.json`;
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1040,12 +963,15 @@
             date: String(item.date || '').trim(),
             tags: normalizeTags(item.tags),
             content: String(item.content || '').trim(),
-            gmNotes: String(item.gmNotes || '').trim(),
             updatedAt: new Date().toISOString()
           };
-          await saveEntryData(clean);
+          const idx = entries.findIndex(e => e.id === clean.id);
+          if (idx >= 0) entries[idx] = clean;
+          else entries.push(clean);
           count++;
         }
+        persistEntries();
+        render();
         showToast(`${count} Einträge erfolgreich importiert.`);
       } catch (err) {
         console.error(err);
@@ -1061,7 +987,6 @@
     elNavTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         activeCategory = tab.dataset.category;
-        showGmNotes = false;
         render();
       });
     });
@@ -1090,7 +1015,6 @@
     document.getElementById('btn-export').addEventListener('click', handleExport);
     document.getElementById('import-file-input').addEventListener('change', handleImport);
 
-    // Klick außerhalb schließt Modals
     elEntryModal.addEventListener('click', (e) => {
       if (e.target === elEntryModal) closeModal();
     });
@@ -1098,9 +1022,9 @@
       if (e.target === elDeleteModal) closeDeleteModal();
     });
 
-    // Formular speichern
-    elEntryForm.addEventListener('submit', async (e) => {
+    elEntryForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const isEdit = Boolean(fId.value);
       const entryData = {
         id: fId.value || generateId(),
         title: fTitle.value.trim(),
@@ -1109,101 +1033,36 @@
         date: fDate.value.trim(),
         tags: normalizeTags(fTags.value),
         content: fContent.value.trim(),
-        gmNotes: fGmNotes.value.trim(),
         updatedAt: new Date().toISOString()
       };
 
-      try {
-        await saveEntryData(entryData);
-        selectedEntryId = entryData.id;
-        activeCategory = entryData.category;
-        closeModal();
-        showToast(fId.value ? 'Eintrag aktualisiert.' : 'Neuer Eintrag im Archiv gespeichert.');
-      } catch (err) {
-        console.error(err);
-        showToast('Fehler beim Speichern des Eintrags.', true);
-      }
-    });
+      const idx = entries.findIndex(item => item.id === entryData.id);
+      if (idx >= 0) entries[idx] = entryData;
+      else entries.push(entryData);
 
-    // Löschen bestätigen
-    document.getElementById('btn-confirm-delete').addEventListener('click', async () => {
-      if (!pendingDeleteId) return;
-      try {
-        await deleteEntryData(pendingDeleteId);
-        closeDeleteModal();
-        showToast('Eintrag entfernt.');
-      } catch (err) {
-        console.error(err);
-        showToast('Fehler beim Löschen.', true);
-      }
-    });
-
-    // =========================================================================
-    // Initialisierung & Cloud-Synchronisation
-    // =========================================================================
-    async function initApp() {
-      // Sofort Starter-Inhalte anzeigen, damit keine leere Seite entsteht
-      entries = STARTER_ENTRIES.map(e => ({ ...e }));
-      selectedEntryId = 'diary-intro';
+      persistEntries();
+      selectedEntryId = entryData.id;
+      activeCategory = entryData.category;
+      closeModal();
       render();
+      showToast(isEdit ? 'Eintrag aktualisiert.' : 'Neuer Eintrag im Archiv gespeichert.');
+    });
 
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          throw new Error('Keine Cloud-Konfiguration vorhanden.');
-        }
+    document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+      if (!pendingDeleteId) return;
+      entries = entries.filter(e => e.id !== pendingDeleteId);
+      if (selectedEntryId === pendingDeleteId) selectedEntryId = null;
+      persistEntries();
+      closeDeleteModal();
+      render();
+      showToast('Eintrag entfernt.');
+    });
 
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-
-        if (!currentUser) {
-          throw new Error('Authentifizierung fehlgeschlagen.');
-        }
-
-        useCloudStorage = true;
-        setStorageStatus('Dauerhaft gespeichert', 'bg-emerald-400');
-
-        const colRef = getCollectionRef();
-        let seeded = false;
-
-        unsubscribeSnapshot = onSnapshot(
-          colRef,
-          async (snapshot) => {
-            if (snapshot.empty && !seeded) {
-              seeded = true;
-              // Starter-Einträge einmalig anlegen
-              for (const starter of STARTER_ENTRIES) {
-                const ref = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'entries', starter.id);
-                await setDoc(ref, starter);
-              }
-              return;
-            }
-            entries = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-            render();
-          },
-          (error) => {
-            console.error('Firestore Snapshot Fehler:', error);
-            useCloudStorage = false;
-            setStorageStatus('Lokale Sitzung (Backup per JSON)', 'bg-amber-400');
-          }
-        );
-      } catch (err) {
-        console.warn('Starte im Sitzungs-Modus:', err.message);
-        useCloudStorage = false;
-        setStorageStatus('Sitzungs-Modus (Export als Backup)', 'bg-amber-400');
-      }
-    }
-
-    initApp();
+    // =========================================================================
+    // Initialisierung
+    // =========================================================================
+    entries = loadEntries();
+    render();
   </script>
 </body>
 </html>

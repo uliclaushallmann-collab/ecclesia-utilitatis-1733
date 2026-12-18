@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ecclesia Utilitatis – Archiv 1733</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Klassische Serifenschriften -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leather: {
+              950: '#160f0b',
+              900: '#211610',
+              800: '#2f1f16',
+              700: '#422c1f',
+              600: '#5a3d2b',
+            },
+            parchment: {
+              50: '#fcf8ef',
+              100: '#f6eedc',
+              200: '#ede0c4',
+              300: '#e0cca3',
+              400: '#cfb481',
+              500: '#b8965d',
+            },
+            ink: {
+              900: '#1e1610',
+              800: '#2f2218',
+              700: '#4a3628',
+              600: '#6b513e',
+            },
+            wax: {
+              700: '#6d1b1b',
+              600: '#8a2323',
+              500: '#a32c2c',
+            },
+            brass: {
+              400: '#d4b475',
+              500: '#b8924f',
+              600: '#8c6b32',
+            }
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['"Crimson Pro"', 'Georgia', 'serif'],
+          },
+          boxShadow: {
+            book: '0 24px 60px rgba(0,0,0,0.65), inset 0 0 80px rgba(139, 98, 52, 0.16)',
+            page: '0 6px 24px rgba(24, 15, 9, 0.18), inset 0 0 40px rgba(168, 128, 72, 0.12)',
+            wax: '0 3px 8px rgba(0,0,0,0.45), inset 0 1px 2px rgba(255,200,200,0.35)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Crimson Pro', Georgia, serif;
+      background-color: #160f0b;
+      background-image:
+        radial-gradient(ellipse at top, rgba(90, 61, 43, 0.35) 0%, rgba(22, 15, 11, 0.95) 70%),
+        repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.012) 0px,
+          rgba(255, 255, 255, 0.012) 2px,
+          transparent 2px,
+          transparent 6px
+        );
+      color: #2f2218;
+      min-height: 100vh;
+    }
+
+    .parchment-surface {
+      background-color: #f6eedc;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 252, 244, 0.75) 0%, rgba(246, 238, 220, 0) 60%),
+        radial-gradient(circle at 80% 80%, rgba(207, 180, 129, 0.28) 0%, rgba(246, 238, 220, 0) 55%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(139, 98, 52, 0.025) 0px,
+          rgba(139, 98, 52, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+    }
+
+    .parchment-card {
+      background-color: #faf4e6;
+      background-image: linear-gradient(160deg, rgba(255, 253, 247, 0.85) 0%, rgba(237, 224, 196, 0.65) 100%);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .parchment-card:hover {
+      transform: translateY(-2px);
+      border-color: #8c6b32;
+      box-shadow: 0 10px 24px rgba(24, 15, 9, 0.18);
+    }
+
+    .ornate-border {
+      border: 1px solid rgba(140, 107, 50, 0.45);
+      box-shadow: inset 0 0 0 3px rgba(246, 238, 220, 0.8), inset 0 0 0 4px rgba(140, 107, 50, 0.25);
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+      height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #211610;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #6b513e;
+      border-radius: 999px;
+      border: 2px solid #211610;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8c6b32;
+    }
+
+    .book-spine {
+      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(92,62,36,0.14) 50%, rgba(0,0,0,0) 100%);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-wax-600/20 selection:text-ink-900">
+  <!-- Haupt-Container -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-8 py-4 sm:py-7">
+
+    <!-- Ledereinband / Kopfzeile -->
+    <header class="bg-leather-900 border border-brass-600/50 rounded-2xl shadow-book p-4 sm:p-6 mb-5 relative overflow-hidden">
+      <div class="absolute inset-0 pointer-events-none opacity-20 bg-[radial-gradient(circle_at_top_right,#d4b475,transparent_45%)]"></div>
+      <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Titel & Wachssiegel -->
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-full bg-wax-600 border-2 border-wax-500/80 shadow-wax flex items-center justify-center text-parchment-100" title="Siegel der Ecclesia Utilitatis">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+              <circle cx="12" cy="12" r="2.2" />
+            </svg>
+          </div>
+          <div>
+            <p class="font-display text-[11px] sm:text-xs tracking-[0.26em] uppercase text-brass-400">
+              Archiv 1733 – HeXXen-Kompendium
+            </p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-parchment-100 tracking-wide">
+              Ecclesia Utilitatis
+            </h1>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5 text-sm text-parchment-300/90 italic">
+              <span>Anno Domini 1733 · Alpen &amp; Paris</span>
+              <span class="hidden sm:inline">•</span>
+              <span id="storage-status" class="inline-flex items-center gap-1.5 not-italic text-xs font-sans text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                Lokal im Browser gespeichert
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktions-Buttons -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <button id="btn-new-entry" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-wax-600 hover:bg-wax-500 text-parchment-50 font-display text-xs sm:text-sm tracking-wider uppercase shadow-wax transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            Neuer Eintrag
+          </button>
+
+          <button id="btn-export" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-leather-800 hover:bg-leather-700 border border-brass-600/40 text-parchment-100 text-sm transition cursor-pointer" title="Archiv als JSON sichern">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brass-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            JSON Export
+          </button>
+
+          <label for="import-file-input" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-leather-800 hover:bg-leather-700 border border-brass-600/40 text-parchment-100 text-sm transition cursor-pointer" title="JSON-Backup importieren">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brass-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+            JSON Import
+            <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Hauptnavigation / Kategorien -->
+      <nav aria-label="Archiv-Kategorien" class="relative z-10 mt-5 pt-4 border-t border-brass-600/30 flex items-center gap-2 overflow-x-auto pb-1">
+        <button data-category="Alle" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2">
+          Alle <span class="tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+        <button data-category="Charaktere" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2">
+          Charaktere <span class="tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+        <button data-category="Orte" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2">
+          Orte <span class="tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+        <button data-category="NPCs" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2">
+          NPCs <span class="tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+        <button data-category="Tagebücher" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2">
+          Tagebücher <span class="tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+        <button data-category="Geschichte" class="nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2">
+          Geschichte <span class="tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/25">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Aufgeschlagenes Pergament-Buch -->
+    <main class="parchment-surface rounded-2xl shadow-book ornate-border overflow-hidden">
+      <!-- Such- und Filterleiste -->
+      <div class="p-4 sm:p-5 border-b border-brass-600/30 bg-parchment-200/45 flex flex-col md:flex-row md:items-center gap-3">
+        <div class="relative flex-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-ink-600 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Im Archiv suchen (Titel, Text, Rolle, Tags)…"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/40 text-ink-900 placeholder:text-ink-600/70 focus:outline-none focus:ring-2 focus:ring-wax-600/40 focus:border-wax-600 text-base"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select
+            id="tag-filter"
+            aria-label="Nach Tag filtern"
+            class="px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/40 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40 text-sm cursor-pointer"
+          >
+            <option value="">Alle Tags</option>
+          </select>
+
+          <button id="btn-clear-filters" class="hidden px-3 py-2.5 rounded-xl border border-brass-600/35 text-ink-700 hover:bg-parchment-200 text-sm transition cursor-pointer">
+            Filter zurücksetzen
+          </button>
+        </div>
+      </div>
+
+      <!-- Zwei-Spalten-Buchlayout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[580px] relative">
+        <!-- Linke Buchseite: Archivliste -->
+        <section class="lg:col-span-5 xl:col-span-4 p-4 sm:p-5 border-b lg:border-b-0 lg:border-r border-brass-600/30 flex flex-col max-h-[75vh] lg:max-h-[720px]">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-brass-600/20">
+            <h2 id="list-heading" class="font-display text-sm tracking-widest uppercase text-ink-700 font-semibold">
+              Alle Einträge
+            </h2>
+            <span id="results-count" class="text-xs text-ink-600 italic">0 Einträge</span>
+          </div>
+
+          <div id="entries-list" class="space-y-2.5 overflow-y-auto pr-1 flex-1">
+            <!-- Dynamisch gefüllt -->
+          </div>
+        </section>
+
+        <!-- Dezenter Buchfalz auf Desktop -->
+        <div class="hidden lg:block absolute top-0 bottom-0 left-[41.666%] xl:left-[33.333%] w-8 -ml-4 book-spine pointer-events-none"></div>
+
+        <!-- Rechte Buchseite: Aufgeschlagene Detailansicht -->
+        <section id="detail-panel" class="lg:col-span-7 xl:col-span-8 p-5 sm:p-8 flex flex-col">
+          <!-- Dynamisch gefüllt -->
+        </section>
+      </div>
+    </main>
+
+    <!-- Dezenter Footer -->
+    <footer class="mt-4 text-center text-xs text-parchment-300/70 italic">
+      Ecclesia Utilitatis · Archiv 1733 – HeXXen-Kompendium · Alle Einträge sind lokal speicherbar &amp; per JSON sicherbar.
+    </footer>
+  </div>
+
+  <!-- Modal: Eintrag anlegen / bearbeiten -->
+  <div id="entry-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-black/75 backdrop-blur-sm">
+    <div class="parchment-surface ornate-border rounded-2xl shadow-book w-full max-w-2xl max-h-[92vh] overflow-y-auto fade-in">
+      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-brass-600/30 bg-parchment-200/50 sticky top-0 z-10">
+        <h3 id="modal-title" class="font-display text-lg sm:text-xl font-bold text-ink-900 tracking-wide">
+          Neuer Archiv-Eintrag
+        </h3>
+        <button id="btn-close-modal" class="p-2 rounded-lg text-ink-700 hover:bg-parchment-300/60 transition cursor-pointer" aria-label="Schließen">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="entry-form" class="p-4 sm:p-6 space-y-4">
+        <input type="hidden" id="field-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="field-title" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
+              Titel / Name *
+            </label>
+            <input id="field-title" type="text" required placeholder="z. B. Eisschacht von Saint-Véran" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
+          </div>
+
+          <div>
+            <label for="field-category" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
+              Kategorie *
+            </label>
+            <select id="field-category" required class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40 cursor-pointer">
+              <option value="Charaktere">Charaktere</option>
+              <option value="Orte">Orte</option>
+              <option value="NPCs">NPCs</option>
+              <option value="Tagebücher">Tagebücher</option>
+              <option value="Geschichte">Geschichte</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="field-subtitle" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
+              Untertitel / Rolle / Region
+            </label>
+            <input id="field-subtitle" type="text" placeholder="z. B. Mitglied der Gruppe · Französische Alpen" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
+          </div>
+
+          <div>
+            <label for="field-date" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
+              Datum / In-Game-Zeitpunkt
+            </label>
+            <input id="field-date" type="text" placeholder="z. B. Oktober 1733" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
+          </div>
+        </div>
+
+        <div>
+          <label for="field-tags" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
+            Tags (kommasepariert)
+          </label>
+          <input id="field-tags" type="text" placeholder="z. B. Alpen, Ecclesia Utilitatis, Gruppe" class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40" />
+        </div>
+
+        <div>
+          <label for="field-content" class="block font-display text-xs tracking-wider uppercase text-ink-700 mb-1">
+            Inhalt / Beschreibung *
+          </label>
+          <textarea id="field-content" rows="8" required placeholder="Notizen, Hintergrundgeschichte, Beschreibung… Leerzeilen erzeugen neue Absätze." class="w-full px-3.5 py-2.5 rounded-xl bg-parchment-50 border border-brass-600/45 text-ink-900 focus:outline-none focus:ring-2 focus:ring-wax-600/40 leading-relaxed"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-brass-600/25">
+          <button type="button" id="btn-cancel-modal" class="px-4 py-2.5 rounded-xl border border-brass-600/40 text-ink-700 hover:bg-parchment-200 transition cursor-pointer">
+            Abbrechen
+          </button>
+          <button type="submit" id="btn-save-entry" class="px-5 py-2.5 rounded-xl bg-wax-600 hover:bg-wax-500 text-parchment-50 font-display text-xs tracking-wider uppercase shadow-wax transition cursor-pointer">
+            Im Archiv speichern
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bestätigungs-Modal zum Löschen -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="parchment-surface ornate-border rounded-2xl shadow-book w-full max-w-md p-6 fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-wax-600/15 text-wax-700 flex items-center justify-center shrink-0">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+        </div>
+        <h3 class="font-display text-lg font-bold text-ink-900">Eintrag entfernen?</h3>
+      </div>
+      <p class="text-ink-700 mb-5">
+        Soll <strong id="delete-entry-name" class="text-ink-900"></strong> unwiderruflich aus dem Pergament-Archiv entfernt werden?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="btn-cancel-delete" class="px-4 py-2 rounded-xl border border-brass-600/40 text-ink-700 hover:bg-parchment-200 transition cursor-pointer">
+          Abbrechen
+        </button>
+        <button id="btn-confirm-delete" class="px-4 py-2 rounded-xl bg-wax-600 hover:bg-wax-500 text-parchment-50 font-display text-xs tracking-wider uppercase shadow-wax transition cursor-pointer">
+          Endgültig löschen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast-Benachrichtigung -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-leather-900 border border-brass-500/60 text-parchment-100 shadow-book text-sm flex items-center gap-2.5 fade-in">
+    <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-brass-400"></span>
+    <span id="toast-message">Gespeichert.</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // Konfiguration & Speicher-Schlüssel
+    // =========================================================================
+    const STORAGE_KEY = 'ecclesia-utilitatis-archiv-1733-v1';
+    const CATEGORIES = ['Alle', 'Charaktere', 'Orte', 'NPCs', 'Tagebücher', 'Geschichte'];
+
+    // =========================================================================
+    // Starter-Einträge (komplett spoilerfrei)
+    // =========================================================================
+    const STARTER_ENTRIES = [
+      {
+        id: 'char-hensslin',
+        title: 'Henßlin',
+        category: 'Charaktere',
+        subtitle: 'Mitglied der Gruppe · Auftrag im Dienst der Ecclesia Utilitatis',
+        date: '1733',
+        tags: ['Gruppe', 'Alpen', 'Ecclesia Utilitatis'],
+        content: 'Henßlin gehört zur fünfköpfigen Gruppe, die im Auftrag der Ecclesia Utilitatis in die französischen Alpen zieht.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Henßlin eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
+        updatedAt: '2026-12-18T10:00:00.000Z'
+      },
+      {
+        id: 'char-joseph',
+        title: 'Joseph',
+        category: 'Charaktere',
+        subtitle: 'Mitglied der Gruppe',
+        date: '1733',
+        tags: ['Gruppe', 'Alpen'],
+        content: 'Joseph ist Teil der Gruppe um Henßlin, Ernst-Otto, Schwester Maria und Goran.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Joseph eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
+        updatedAt: '2026-12-18T09:55:00.000Z'
+      },
+      {
+        id: 'char-ernst-otto',
+        title: 'Ernst-Otto',
+        category: 'Charaktere',
+        subtitle: 'Mitglied der Gruppe',
+        date: '1733',
+        tags: ['Gruppe', 'Alpen'],
+        content: 'Ernst-Otto zieht gemeinsam mit den übrigen Gefährten hinauf in die rauen Täler der französischen Alpen.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Ernst-Otto eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
+        updatedAt: '2026-12-18T09:50:00.000Z'
+      },
+      {
+        id: 'char-schwester-maria',
+        title: 'Schwester Maria',
+        category: 'Charaktere',
+        subtitle: 'Mitglied der Gruppe',
+        date: '1733',
+        tags: ['Gruppe', 'Alpen', 'Ecclesia Utilitatis'],
+        content: 'Schwester Maria begleitet die Gruppe auf ihrer Reise über den kalten Gebirgspass.\n\n**Beweggründe & Hintergrund:**\n(Hier können Glaube, Ordenszugehörigkeit, Beweggründe und Ziele von Schwester Maria eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Reliquien, Heilkunde, Reisegepäck und Notizen.)',
+        updatedAt: '2026-12-18T09:45:00.000Z'
+      },
+      {
+        id: 'char-goran',
+        title: 'Goran',
+        category: 'Charaktere',
+        subtitle: 'Mitglied der Gruppe',
+        date: '1733',
+        tags: ['Gruppe', 'Alpen'],
+        content: 'Goran vervollständigt die Gruppe auf dem Weg in das abweisende Grenzland.\n\n**Beweggründe & Hintergrund:**\n(Hier können die persönlichen Beweggründe, Herkunft und Ziele von Goran eingetragen werden.)\n\n**Ausrüstung & Besonderheiten:**\n(Platzhalter für Gegenstände, Merkmale und Notizen aus dem Abenteuer.)',
+        updatedAt: '2026-12-18T09:40:00.000Z'
+      },
+      {
+        id: 'loc-saint-veran',
+        title: 'Eisschacht von Saint-Véran',
+        category: 'Orte',
+        subtitle: 'Französische Alpen · Altes Bergwerk über der Baumgrenze',
+        date: '1733',
+        tags: ['Alpen', 'Bergwerk', 'Grenzland'],
+        content: 'Hoch über den Baumgrenzen der französischen Alpen, im abweisenden Grenzland, liegt ein altes, halb verfallenes Bergwerk.\n\nKalter Nebel, nasser Schiefer und schneidender Wind prägen die Umgebung. Was sich tief im Inneren der Schächte verbirgt, ist noch weitgehend unbekannt.',
+        updatedAt: '2026-12-18T09:35:00.000Z'
+      },
+      {
+        id: 'loc-paris-1733',
+        title: 'Paris 1733',
+        category: 'Orte',
+        subtitle: 'Hauptstadt Frankreichs',
+        date: '1733',
+        tags: ['Paris', 'Hauptstadt'],
+        content: 'Paris im Jahr 1733 ist eine Stadt voller Kontraste: prunkvolle Paläste, verrauchte Salons, flackernde Laternen und enge Gassen voller Gerüchte, Intrigen und verborgener Wege.\n\nWeitere Beobachtungen, Kontakte und Schauplätze in der Hauptstadt können hier im Verlauf der Kampagne ergänzt werden.',
+        updatedAt: '2026-12-18T09:30:00.000Z'
+      },
+      {
+        id: 'npc-verwalter',
+        title: 'Verwalter aus dem Alpental',
+        category: 'NPCs',
+        subtitle: 'Auftraggeber · Lokaler Amtsträger',
+        date: 'Herbst 1733',
+        tags: ['Auftraggeber', 'Alpen', 'Ecclesia Utilitatis'],
+        content: 'Ein besorgter Verwalter aus der Grenzregion, der ein leises, unruhiges Gesuch an die Ecclesia Utilitatis geschickt hat.\n\nNach seinem Schreiben geschehen dort oben Dinge, die sich weder durch bloßes Wetter noch durch gewöhnlichen Verstand erklären lassen – und die besser im Verborgenen geklärt werden, bevor Gerüchte und Unheil weiter um sich greifen.',
+        updatedAt: '2026-12-18T09:25:00.000Z'
+      },
+      {
+        id: 'hist-ecclesia',
+        title: 'Kirche der Zweckmäßigkeit / Ecclesia Utilitatis',
+        category: 'Geschichte',
+        subtitle: 'Fraktion & Auftraggeberin',
+        date: '1733',
+        tags: ['Fraktion', 'Auftraggeber', 'Ecclesia Utilitatis'],
+        content: 'Die **Ecclesia Utilitatis** – die Kirche der Zweckmäßigkeit – ist eine pragmatisch ausgerichtete kirchliche Instanz, die sich dort einschaltet, wo seltsame Vorfälle, Gerüchte oder dunkle Umtriebe im Verborgenen bereinigt werden sollen.\n\nSie entsendet die Gruppe aus Henßlin, Joseph, Ernst-Otto, Schwester Maria und Goran in die französischen Alpen, um dem Gesuch des Verwalters nachzugehen.',
+        updatedAt: '2026-12-18T09:20:00.000Z'
+      },
+      {
+        id: 'diary-intro',
+        title: 'Der Schatten über dem Pass',
+        category: 'Tagebücher',
+        subtitle: 'Auftakt der Kampagne',
+        date: 'Oktober 1733',
+        tags: ['Intro', 'Alpen', 'Gruppe'],
+        content: 'Wo die französischen Alpen in schroffe, zerrissene Grate brechen, liegt die Welt unter einer Decke aus kaltem Nebel, nassem Schiefer und schneidendem Wind. Graue Wolken hängen tief über engen Schluchten, der Frost frisst sich in den Fels, und selbst in den Tälern wirkt das Licht blass und müde, als würde die Höhe jede Wärme verschlucken.\n\nAus diesem abweisenden Grenzland hat ein besorgter Verwalter ein leises, unruhiges Gesuch an die Ecclesia Utilitatis – die Kirche der Zweckmäßigkeit – geschickt. Etwas stimmt nicht dort oben – etwas, das sich weder durch bloßes Wetter noch durch gewöhnlichen Verstand erklären lässt, und das besser im Verborgenen geklärt wird, bevor Gerüchte und Unheil weiter kriechen.\n\nIm Auftrag der Kirche ziehen Henßlin, Joseph, Ernst-Otto, Schwester Maria und Goran hinauf in diese raue Einöde – jeder mit eigenen Narben, Pflichten und verborgenen Antrieben im Gepäck. Was genau im kalten Fels und unter dem bleiernen Himmel auf sie wartet, liegt noch im Dunkeln – doch der Berg behält selten etwas für sich, das einmal geweckt wurde.',
+        updatedAt: '2026-12-18T09:15:00.000Z'
+      }
+    ];
+
+    // =========================================================================
+    // Anwendungszustand
+    // =========================================================================
+    let entries = [];
+    let activeCategory = 'Alle';
+    let searchQuery = '';
+    let activeTag = '';
+    let selectedEntryId = 'diary-intro';
+    let pendingDeleteId = null;
+
+    // DOM Elemente
+    const elNavTabs = document.querySelectorAll('.nav-tab');
+    const elSearchInput = document.getElementById('search-input');
+    const elTagFilter = document.getElementById('tag-filter');
+    const elClearFilters = document.getElementById('btn-clear-filters');
+    const elListHeading = document.getElementById('list-heading');
+    const elResultsCount = document.getElementById('results-count');
+    const elEntriesList = document.getElementById('entries-list');
+    const elDetailPanel = document.getElementById('detail-panel');
+
+    // Modals
+    const elEntryModal = document.getElementById('entry-modal');
+    const elEntryForm = document.getElementById('entry-form');
+    const elModalTitle = document.getElementById('modal-title');
+    const elDeleteModal = document.getElementById('delete-modal');
+    const elDeleteEntryName = document.getElementById('delete-entry-name');
+
+    // Formularfelder
+    const fId = document.getElementById('field-id');
+    const fTitle = document.getElementById('field-title');
+    const fCategory = document.getElementById('field-category');
+    const fSubtitle = document.getElementById('field-subtitle');
+    const fDate = document.getElementById('field-date');
+    const fTags = document.getElementById('field-tags');
+    const fContent = document.getElementById('field-content');
+
+    // =========================================================================
+    // Hilfsfunktionen
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatParagraphs(text) {
+      const safe = escapeHtml(text || '').trim();
+      if (!safe) return '<p class="italic text-ink-600">Kein Inhalt hinterlegt.</p>';
+      return safe
+        .split(/\n{2,}/)
+        .map(block => {
+          const formatted = block
+            .replace(/\*\*(.+?)\*\*/g, '<strong class="font-semibold text-ink-900">$1</strong>')
+            .replace(/\n/g, '<br />');
+          return `<p class="mb-4 last:mb-0 leading-relaxed text-[18px] text-ink-800">${formatted}</p>`;
+        })
+        .join('');
+    }
+
+    function normalizeTags(raw) {
+      if (Array.isArray(raw)) {
+        return [...new Set(raw.map(t => String(t).trim()).filter(Boolean))];
+      }
+      return [...new Set(String(raw || '').split(',').map(t => t.trim()).filter(Boolean))];
+    }
+
+    function generateId() {
+      if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+      }
+      return 'entry-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    }
+
+    let toastTimer = null;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      const msg = document.getElementById('toast-message');
+      msg.textContent = message;
+      dot.className = 'w-2.5 h-2.5 rounded-full ' + (isError ? 'bg-red-500' : 'bg-brass-400');
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function getCategoryIcon(category) {
+      switch (category) {
+        case 'Charaktere':
+          return `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`;
+        case 'Orte':
+          return `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`;
+        case 'NPCs':
+          return `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+        case 'Tagebücher':
+          return `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`;
+        case 'Geschichte':
+          return `<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
+        default:
+          return '';
+      }
+    }
+
+    // =========================================================================
+    // Lokale Speicherung (localStorage)
+    // =========================================================================
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return STARTER_ENTRIES.map(e => ({ ...e }));
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length === 0) {
+          return STARTER_ENTRIES.map(e => ({ ...e }));
+        }
+        return parsed.map(item => ({
+          id: item.id || generateId(),
+          title: String(item.title || '').trim(),
+          category: CATEGORIES.includes(item.category) && item.category !== 'Alle' ? item.category : 'Geschichte',
+          subtitle: String(item.subtitle || '').trim(),
+          date: String(item.date || '').trim(),
+          tags: normalizeTags(item.tags),
+          content: String(item.content || '').trim(),
+          updatedAt: item.updatedAt || new Date().toISOString()
+        }));
+      } catch (err) {
+        console.warn('Konnte localStorage nicht lesen:', err);
+        return STARTER_ENTRIES.map(e => ({ ...e }));
+      }
+    }
+
+    function persistEntries() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+      } catch (err) {
+        console.error('Speichern fehlgeschlagen:', err);
+        showToast('Speichern im Browser fehlgeschlagen.', true);
+      }
+    }
+
+    // =========================================================================
+    // Filtern & Sortieren
+    // =========================================================================
+    function getFilteredEntries() {
+      const q = searchQuery.trim().toLowerCase();
+      return entries
+        .filter(entry => {
+          if (activeCategory !== 'Alle' && entry.category !== activeCategory) return false;
+          if (activeTag && !(entry.tags || []).includes(activeTag)) return false;
+          if (q) {
+            const haystack = [
+              entry.title,
+              entry.subtitle,
+              entry.category,
+              entry.date,
+              entry.content,
+              ...(entry.tags || [])
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          if (activeCategory === 'Alle' && a.category !== b.category) {
+            return CATEGORIES.indexOf(a.category) - CATEGORIES.indexOf(b.category);
+          }
+          return (a.title || '').localeCompare(b.title || '', 'de');
+        });
+    }
+
+    // =========================================================================
+    // Rendering
+    // =========================================================================
+    function renderTabs() {
+      elNavTabs.forEach(tab => {
+        const cat = tab.dataset.category;
+        const count = cat === 'Alle'
+          ? entries.length
+          : entries.filter(e => e.category === cat).length;
+
+        const countSpan = tab.querySelector('.tab-count');
+        if (countSpan) countSpan.textContent = String(count);
+
+        if (cat === activeCategory) {
+          tab.className = 'nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2 bg-parchment-100 text-ink-900 shadow-sm font-semibold';
+          if (countSpan) countSpan.className = 'tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-wax-600 text-parchment-50';
+        } else {
+          tab.className = 'nav-tab shrink-0 px-3.5 py-2 rounded-xl font-display text-xs tracking-wider uppercase transition cursor-pointer flex items-center gap-2 text-parchment-200/85 hover:bg-leather-800 hover:text-parchment-50';
+          if (countSpan) countSpan.className = 'tab-count text-[11px] px-1.5 py-0.5 rounded-full bg-black/30 text-parchment-200';
+        }
+      });
+    }
+
+    function renderTagOptions() {
+      const allTags = [...new Set(entries.flatMap(e => e.tags || []))].sort((a, b) => a.localeCompare(b, 'de'));
+      const currentVal = activeTag;
+      elTagFilter.innerHTML = '<option value="">Alle Tags</option>' +
+        allTags.map(t => `<option value="${escapeHtml(t)}" ${t === currentVal ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('');
+      elClearFilters.classList.toggle('hidden', !searchQuery && !activeTag);
+    }
+
+    function renderList(filtered) {
+      elListHeading.textContent = activeCategory === 'Alle' ? 'Alle Einträge' : activeCategory;
+      elResultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'Eintrag' : 'Einträge'}`;
+
+      if (filtered.length === 0) {
+        elEntriesList.innerHTML = `
+          <div class="text-center py-10 px-4 text-ink-600 italic border border-dashed border-brass-600/35 rounded-xl bg-parchment-50/50">
+            <p class="mb-2">Keine Einträge gefunden.</p>
+            <p class="text-sm">Passe Suche oder Filter an oder lege einen neuen Eintrag an.</p>
+          </div>
+        `;
+        return;
+      }
+
+      elEntriesList.innerHTML = filtered.map(entry => {
+        const isActive = entry.id === selectedEntryId;
+        const tagsPreview = (entry.tags || []).slice(0, 3);
+        return `
+          <button
+            type="button"
+            data-entry-id="${escapeHtml(entry.id)}"
+            class="entry-item w-full text-left p-3.5 rounded-xl border transition cursor-pointer ${
+              isActive
+                ? 'bg-parchment-100 border-wax-600 shadow-page ring-1 ring-wax-600/25'
+                : 'parchment-card border-brass-600/30'
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-display text-sm sm:text-[15px] font-semibold text-ink-900 leading-snug">
+                ${escapeHtml(entry.title)}
+              </h3>
+              <span class="shrink-0 text-ink-600 mt-0.5" title="${escapeHtml(entry.category)}">
+                ${getCategoryIcon(entry.category)}
+              </span>
+            </div>
+            ${entry.subtitle ? `<p class="text-xs italic text-ink-600 mt-1 line-clamp-1">${escapeHtml(entry.subtitle)}</p>` : ''}
+            <div class="flex flex-wrap items-center gap-1.5 mt-2">
+              ${activeCategory === 'Alle' ? `<span class="text-[10px] font-display uppercase tracking-wider px-1.5 py-0.5 rounded bg-leather-900/10 text-ink-700">${escapeHtml(entry.category)}</span>` : ''}
+              ${entry.date ? `<span class="text-[11px] text-ink-600">${escapeHtml(entry.date)}</span>` : ''}
+              ${tagsPreview.map(tag => `<span class="text-[11px] px-1.5 py-0.5 rounded bg-brass-500/15 text-ink-700">#${escapeHtml(tag)}</span>`).join('')}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      elEntriesList.querySelectorAll('.entry-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedEntryId = btn.dataset.entryId;
+          render();
+        });
+      });
+    }
+
+    function renderDetail(filtered) {
+      let entry = filtered.find(e => e.id === selectedEntryId);
+      if (!entry && filtered.length > 0) {
+        entry = filtered[0];
+        selectedEntryId = entry.id;
+      }
+
+      if (!entry) {
+        elDetailPanel.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center text-center py-16 text-ink-600">
+            <div class="w-16 h-16 rounded-full border border-brass-600/40 bg-parchment-200/60 flex items-center justify-center mb-4 text-brass-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <h3 class="font-display text-lg text-ink-800 mb-1">Aufgeschlagene Seite leer</h3>
+            <p class="italic max-w-sm">Wähle links einen Eintrag aus oder erstelle einen neuen Archiv-Eintrag über den Button oben rechts.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const tagsHtml = (entry.tags || []).map(tag => `
+        <button type="button" data-tag-click="${escapeHtml(tag)}" class="tag-pill text-xs px-2.5 py-1 rounded-full bg-brass-500/15 hover:bg-brass-500/25 border border-brass-600/30 text-ink-700 transition cursor-pointer">
+          #${escapeHtml(tag)}
+        </button>
+      `).join('');
+
+      elDetailPanel.innerHTML = `
+        <article class="flex-1 flex flex-col fade-in">
+          <!-- Kopf der Buchseite -->
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 pb-5 border-b border-brass-600/30">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-wax-600/12 border border-wax-600/25 text-wax-700 font-display text-[11px] tracking-wider uppercase font-semibold">
+                  ${getCategoryIcon(entry.category)}
+                  ${escapeHtml(entry.category)}
+                </span>
+                ${entry.date ? `<span class="text-sm italic text-ink-600">${escapeHtml(entry.date)}</span>` : ''}
+              </div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink-900 leading-tight">
+                ${escapeHtml(entry.title)}
+              </h2>
+              ${entry.subtitle ? `<p class="text-base sm:text-lg italic text-ink-600 mt-1">${escapeHtml(entry.subtitle)}</p>` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="btn-edit-current" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-parchment-50 hover:bg-parchment-200 border border-brass-600/40 text-ink-800 text-sm transition cursor-pointer">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-brass-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9" />
+                  <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+                Bearbeiten
+              </button>
+              <button id="btn-delete-current" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-parchment-50 hover:bg-wax-600 hover:text-parchment-50 hover:border-wax-600 border border-brass-600/40 text-wax-700 text-sm transition cursor-pointer" title="Eintrag löschen">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="3 6 5 6 21 6" />
+                  <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Haupttext -->
+          <div class="py-6 flex-1">
+            ${formatParagraphs(entry.content)}
+          </div>
+
+          <!-- Tags & Fußzeile der Seite -->
+          <div class="pt-4 border-t border-brass-600/25 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              ${tagsHtml || '<span class="text-xs italic text-ink-600">Keine Tags</span>'}
+            </div>
+            <span class="text-xs italic text-ink-600">
+              ${entry.updatedAt ? 'Stand: ' + new Date(entry.updatedAt).toLocaleDateString('de-DE') : ''}
+            </span>
+          </div>
+        </article>
+      `;
+
+      document.getElementById('btn-edit-current')?.addEventListener('click', () => openModal(entry));
+      document.getElementById('btn-delete-current')?.addEventListener('click', () => openDeleteModal(entry));
+      elDetailPanel.querySelectorAll('.tag-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTag = btn.dataset.tagClick;
+          render();
+        });
+      });
+    }
+
+    function render() {
+      renderTabs();
+      renderTagOptions();
+      const filtered = getFilteredEntries();
+      renderList(filtered);
+      renderDetail(filtered);
+    }
+
+    // =========================================================================
+    // Modals öffnen / schließen
+    // =========================================================================
+    function openModal(entry = null) {
+      elEntryForm.reset();
+      if (entry) {
+        elModalTitle.textContent = 'Eintrag bearbeiten';
+        fId.value = entry.id;
+        fTitle.value = entry.title || '';
+        fCategory.value = entry.category || 'Charaktere';
+        fSubtitle.value = entry.subtitle || '';
+        fDate.value = entry.date || '';
+        fTags.value = (entry.tags || []).join(', ');
+        fContent.value = entry.content || '';
+      } else {
+        elModalTitle.textContent = 'Neuer Archiv-Eintrag';
+        fId.value = '';
+        fCategory.value = activeCategory === 'Alle' ? 'Charaktere' : activeCategory;
+        fDate.value = '1733';
+      }
+      elEntryModal.classList.remove('hidden');
+      elEntryModal.classList.add('flex');
+      setTimeout(() => fTitle.focus(), 50);
+    }
+
+    function closeModal() {
+      elEntryModal.classList.add('hidden');
+      elEntryModal.classList.remove('flex');
+    }
+
+    function openDeleteModal(entry) {
+      pendingDeleteId = entry.id;
+      elDeleteEntryName.textContent = `„${entry.title}“`;
+      elDeleteModal.classList.remove('hidden');
+      elDeleteModal.classList.add('flex');
+    }
+
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      elDeleteModal.classList.add('hidden');
+      elDeleteModal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // Export / Import (JSON Backup)
+    // =========================================================================
+    function handleExport() {
+      const payload = {
+        app: 'Ecclesia-Utilitatis-Archiv-1733',
+        exportedAt: new Date().toISOString(),
+        entries
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ecclesia-utilitatis-1733-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Archiv als JSON exportiert.');
+    }
+
+    async function handleImport(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const importedEntries = Array.isArray(parsed) ? parsed : parsed.entries;
+        if (!Array.isArray(importedEntries)) {
+          throw new Error('Ungültiges Backup-Format.');
+        }
+
+        let count = 0;
+        for (const item of importedEntries) {
+          if (!item || !item.title || !item.category) continue;
+          const clean = {
+            id: item.id || generateId(),
+            title: String(item.title).trim(),
+            category: CATEGORIES.includes(item.category) && item.category !== 'Alle' ? item.category : 'Geschichte',
+            subtitle: String(item.subtitle || '').trim(),
+            date: String(item.date || '').trim(),
+            tags: normalizeTags(item.tags),
+            content: String(item.content || '').trim(),
+            updatedAt: new Date().toISOString()
+          };
+          const idx = entries.findIndex(e => e.id === clean.id);
+          if (idx >= 0) entries[idx] = clean;
+          else entries.push(clean);
+          count++;
+        }
+        persistEntries();
+        render();
+        showToast(`${count} Einträge erfolgreich importiert.`);
+      } catch (err) {
+        console.error(err);
+        showToast('Import fehlgeschlagen: Ungültige JSON-Datei.', true);
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    // =========================================================================
+    // Event Listener binden
+    // =========================================================================
+    elNavTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        activeCategory = tab.dataset.category;
+        render();
+      });
+    });
+
+    elSearchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    elTagFilter.addEventListener('change', (e) => {
+      activeTag = e.target.value;
+      render();
+    });
+
+    elClearFilters.addEventListener('click', () => {
+      searchQuery = '';
+      activeTag = '';
+      elSearchInput.value = '';
+      render();
+    });
+
+    document.getElementById('btn-new-entry').addEventListener('click', () => openModal(null));
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-modal').addEventListener('click', closeModal);
+    document.getElementById('btn-cancel-delete').addEventListener('click', closeDeleteModal);
+    document.getElementById('btn-export').addEventListener('click', handleExport);
+    document.getElementById('import-file-input').addEventListener('change', handleImport);
+
+    elEntryModal.addEventListener('click', (e) => {
+      if (e.target === elEntryModal) closeModal();
+    });
+    elDeleteModal.addEventListener('click', (e) => {
+      if (e.target === elDeleteModal) closeDeleteModal();
+    });
+
+    elEntryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const isEdit = Boolean(fId.value);
+      const entryData = {
+        id: fId.value || generateId(),
+        title: fTitle.value.trim(),
+        category: fCategory.value,
+        subtitle: fSubtitle.value.trim(),
+        date: fDate.value.trim(),
+        tags: normalizeTags(fTags.value),
+        content: fContent.value.trim(),
+        updatedAt: new Date().toISOString()
+      };
+
+      const idx = entries.findIndex(item => item.id === entryData.id);
+      if (idx >= 0) entries[idx] = entryData;
+      else entries.push(entryData);
+
+      persistEntries();
+      selectedEntryId = entryData.id;
+      activeCategory = entryData.category;
+      closeModal();
+      render();
+      showToast(isEdit ? 'Eintrag aktualisiert.' : 'Neuer Eintrag im Archiv gespeichert.');
+    });
+
+    document.getElementById('btn-confirm-delete').addEventListener('click', () => {
+      if (!pendingDeleteId) return;
+      entries = entries.filter(e => e.id !== pendingDeleteId);
+      if (selectedEntryId === pendingDeleteId) selectedEntryId = null;
+      persistEntries();
+      closeDeleteModal();
+      render();
+      showToast('Eintrag entfernt.');
+    });
+
+    // =========================================================================
+    // Initialisierung
+    // =========================================================================
+    entries = loadEntries();
+    render();
+  </script>
+</body>
+</html>
